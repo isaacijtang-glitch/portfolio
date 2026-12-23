@@ -435,7 +435,6 @@ document.addEventListener('DOMContentLoaded',()=>{
    <svg class="under" viewBox="0 0 520 24" aria-hidden="true" style="filter:url(#rough)"><path d="M4 12 C 110 8, 220 20, 330 11 S 490 9, 516 14" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
    <div class="sec" style="max-width:640px"><span class="lbl">off the clock</span>
     <p style="font-size:17px;line-height:1.6;color:var(--mut)">the things that don't go on a resume.</p>
-    <div class="tags"><span class="tag">outdoors</span><span class="tag">film + editing</span><span class="tag">sports</span><span class="tag">style</span><span class="tag">food + travel</span></div>
    </div>
   </div>
  </div>
@@ -578,7 +577,7 @@ const menu=$('#menu');PAGES.forEach((p,k)=>{const b=document.createElement('butt
 let ac=null,soundOn=true;
 let woke=false;function wake(e){if(woke)return;woke=true;if(e&&e.target&&e.target.closest&&e.target.closest('#sound'))window.__skipT=true;const a=ctx();if(a&&a.state==='suspended')a.resume();const s=document.getElementById('sound');if(s){s.classList.remove('nudge');if(soundOn)s.textContent='♪ sound: on';}['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true));}
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
-addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('sound');if(s&&!woke){s.textContent='♪ click anywhere for sound';s.classList.add('nudge');}});
+addEventListener('load',()=>{const s=document.getElementById('sound');if(s&&!woke){s.textContent='♪ click anywhere for sound';s.classList.add('nudge');}});
 function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}}return ac;}
 function tone(f,d,w,type,v){if(!soundOn||!ac)return;const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);}
 const tick=()=>tone(1500,.02,0,'triangle',.04);
