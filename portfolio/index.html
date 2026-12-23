@@ -283,6 +283,7 @@ body.pd-open{overflow:hidden}
 .under path{transition-delay:.3s!important}
 @media (prefers-reduced-motion:reduce){.card .img .pjs path{stroke-dashoffset:0!important;transition:none}}
 .pd{scrollbar-width:none}.pd::-webkit-scrollbar{display:none}html{scrollbar-gutter:stable}
+.snd.nudge{color:var(--accent);animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.snd.nudge{animation:none}}
 html.has-cur,html.has-cur *{cursor:none!important}
 .cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s}
 html.cur-on .cur-dot{opacity:1}
@@ -575,13 +576,15 @@ const showPrint=i=>{if(window.__sp)window.__sp(i);};
 const menu=$('#menu');PAGES.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>goTo(k);menu.appendChild(b);});
 // ---------- sound (soft UI clicks) ----------
 let ac=null,soundOn=true;
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,function wake(){const a=ctx();if(a&&a.state==='suspended')a.resume();},{once:true,capture:true}));
+let woke=false;function wake(e){if(woke)return;woke=true;if(e&&e.target&&e.target.closest&&e.target.closest('#sound'))window.__skipT=true;const a=ctx();if(a&&a.state==='suspended')a.resume();const s=document.getElementById('sound');if(s){s.classList.remove('nudge');if(soundOn)s.textContent='♪ sound: on';}['pointerdown','keydown','touchstart'].forEach(ev=>removeEventListener(ev,wake,true));}
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,wake,true));
+addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('sound');if(s&&!woke){s.textContent='♪ click anywhere for sound';s.classList.add('nudge');}});
 function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}}return ac;}
 function tone(f,d,w,type,v){if(!soundOn||!ac)return;const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);}
 const tick=()=>tone(1500,.02,0,'triangle',.04);
 const select=()=>T.sound.forEach((f,k)=>tone(f,.09,k*.07,T.wave,.045));
 function whir(){if(!soundOn||!ac)return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(300,t+.5);f.type='lowpass';f.frequency.value=800;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.02,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(f).connect(g).connect(ac.destination);o.start(t);o.stop(t+.6);}
-$('#sound').onclick=function(){soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent='♪ sound: '+(soundOn?'on':'off');if(soundOn){const a=ctx();if(a&&a.state==='suspended')a.resume();select();}};
+$('#sound').onclick=function(){if(window.__skipT){window.__skipT=false;select();return;}soundOn=!soundOn;this.setAttribute('aria-pressed',soundOn);this.textContent='♪ sound: '+(soundOn?'on':'off');if(soundOn){const a=ctx();if(a&&a.state==='suspended')a.resume();select();}};
 // ---------- navigation core ----------
 let current=-1,reading=false,elapsed=0,playing=!reduce;
 const W=(()=>{const orbit=$('#orbit'),disc=$('#disc'),rot=$('#rot'),wheel=$('#wheel');
