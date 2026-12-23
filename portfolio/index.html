@@ -284,6 +284,8 @@ body.pd-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.card .img .pjs path{stroke-dashoffset:0!important;transition:none}}
 .pd{scrollbar-width:none}.pd::-webkit-scrollbar{display:none}html{scrollbar-gutter:stable}
 .snd.nudge{color:var(--accent);animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.snd.nudge{animation:none}}
+/* hide the cover row until real photos are added */
+.life:not(:has(img)){display:none}
 html.has-cur,html.has-cur *{cursor:none!important}
 .cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s}
 html.cur-on .cur-dot{opacity:1}
@@ -455,7 +457,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       </ul>
      </div>
     </div>
-    <figure><div class="case"><div class="art"><span class="ph">your photo</span></div></div><figcaption class="album"><b>Isaac Tang</b><span class="lbl">2026</span></figcaption></figure>
+    <figure><div class="case"><div class="art"><span class="ph">your photo</span></div></div></figure>
    </div>
    <div class="sec offclock" style="margin-top:70px"><span class="lbl">off the clock</span>
     <div class="oc-row">
@@ -499,11 +501,11 @@ document.addEventListener('DOMContentLoaded',()=>{
 
   <section class="pg" data-i="3">
    <div class="life">
-    <figure><div class="case"><div class="art"><span class="ph">trail / hike</span></div></div><figcaption class="album"><b>Outdoors</b><span class="lbl">track 01</span></figcaption></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a video still</span></div></div><figcaption class="album"><b>Film + editing</b><span class="lbl">track 02</span></figcaption></figure>
-    <figure><div class="case"><div class="art"><span class="ph">game day</span></div></div><figcaption class="album"><b>Sports</b><span class="lbl">track 03</span></figcaption></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a fit you like</span></div></div><figcaption class="album"><b>Style</b><span class="lbl">track 04</span></figcaption></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a meal from a trip</span></div></div><figcaption class="album"><b>Food + travel</b><span class="lbl">track 05</span></figcaption></figure>
+    <figure><div class="case"><div class="art"><span class="ph">trail / hike</span></div></div></figure>
+    <figure><div class="case"><div class="art"><span class="ph">a video still</span></div></div></figure>
+    <figure><div class="case"><div class="art"><span class="ph">game day</span></div></div></figure>
+    <figure><div class="case"><div class="art"><span class="ph">a fit you like</span></div></div></figure>
+    <figure><div class="case"><div class="art"><span class="ph">a meal from a trip</span></div></div></figure>
    </div>
   </section>
  </div>
