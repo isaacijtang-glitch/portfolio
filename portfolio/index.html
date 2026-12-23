@@ -286,6 +286,7 @@ body.pd-open{overflow:hidden}
 .snd.nudge{color:var(--accent);animation:nudge 1.8s ease-in-out infinite}@keyframes nudge{50%{opacity:.45}}@media (prefers-reduced-motion:reduce){.snd.nudge{animation:none}}
 /* hide the cover row until real photos are added */
 .life:not(:has(img)){display:none}
+.case .art{overflow:hidden}.case .art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s cubic-bezier(.16,1,.3,1)}.case:hover .art img{transform:scale(1.05)}
 html.has-cur,html.has-cur *{cursor:none!important}
 .cur-dot,.cur-ring{position:fixed;left:0;top:0;z-index:200;pointer-events:none;opacity:0;transition:opacity .2s}
 html.cur-on .cur-dot{opacity:1}
@@ -500,12 +501,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   </section>
 
   <section class="pg" data-i="3">
-   <div class="life">
-    <figure><div class="case"><div class="art"><span class="ph">trail / hike</span></div></div></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a video still</span></div></div></figure>
-    <figure><div class="case"><div class="art"><span class="ph">game day</span></div></div></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a fit you like</span></div></div></figure>
-    <figure><div class="case"><div class="art"><span class="ph">a meal from a trip</span></div></div></figure>
+   <div class="life"><figure><div class="case"><div class="art"><img src="/images/life/frisbee.jpg" alt="Jumping to catch a frisbee during an ultimate game" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/0623.jpg" alt="Snowy mountains over a frozen lake" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/1122.jpg" alt="Thai dishes on a table, shot from above" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/3044.jpg" alt="Todai-ji temple hall behind trees" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/3248.jpg" alt="Golf push cart on a tee box looking down a tree-lined fairway" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/2466.jpg" alt="E20 eVTOL electric aircraft on display at an expo" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/3015.jpg" alt="Waterfall running down from a glacier into turquoise water" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/softball.jpg" alt="Softball team in yellow champion shirts at home plate" loading="lazy"></div></div></figure><figure><div class="case"><div class="art"><img src="/images/life/pagoda.jpg" alt="Temple pagoda seen through a dark wooden gate" loading="lazy"></div></div></figure>
    </div>
   </section>
  </div>
