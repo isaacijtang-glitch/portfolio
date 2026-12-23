@@ -3,7 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/png" href="/favicon-tang.png" />
+<link rel="icon" type="image/png" href="/favicon-tang-blue.png" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="theme-color" content="#2B5BE0" />
 <meta name="description" content="Isaac Tang — Architectural Engineering student at the University of Waterloo, into mechanical design and energy." />
 <title>Isaac Tang</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -535,7 +537,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  <div class="w-live"><i></i><span id="wlive">waterloo, on</span></div>
 
  <div class="links">
-  <button class="snd" id="sound" aria-pressed="false">♪ sound: off</button>
+  <button class="snd" id="sound" aria-pressed="true">♪ sound: on</button>
   <a href="mailto:isaac.ijtang@gmail.com">email</a>
   <a href="https://www.linkedin.com/in/isaac-tang-4111b2346/" target="_blank" rel="noopener">linkedin</a>
  </div>
@@ -572,7 +574,8 @@ const showPrint=i=>{if(window.__sp)window.__sp(i);};
 // ---------- menu ----------
 const menu=$('#menu');PAGES.forEach((p,k)=>{const b=document.createElement('button');b.textContent=p.name;b.onclick=()=>goTo(k);menu.appendChild(b);});
 // ---------- sound (soft UI clicks) ----------
-let ac=null,soundOn=false;
+let ac=null,soundOn=true;
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,function wake(){const a=ctx();if(a&&a.state==='suspended')a.resume();},{once:true,capture:true}));
 function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)();}catch(e){ac=null;}}return ac;}
 function tone(f,d,w,type,v){if(!soundOn||!ac)return;const t=ac.currentTime+(w||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||'triangle';o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(v||.05,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02);}
 const tick=()=>tone(1500,.02,0,'triangle',.04);
